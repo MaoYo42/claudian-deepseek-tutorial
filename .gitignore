@@ -1,0 +1,6 @@
+# Sensitive files - do not commit
+.DS_Store
+*.local
+.env
+.env.*
+node_modules/
