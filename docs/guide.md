@@ -63,7 +63,7 @@ Claudian UI 的输入框可能会**截断长的 API Key**（存储时丢失后�
 打开 vault 目录下的 `.claudian/claudian-settings.json`，在 `sharedEnvironmentVariables` 字段填入：
 
 ```json
-"sharedEnvironmentVariables": "ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic\nANTHROPIC_API_KEY=sk-your-deepseek-api-key\nANTHROPIC_MODEL=deepseek-v4-pro[1m]\nANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-pro[1m]\nANTHROPIC_DEFAULT_SONNET_MODEL=deepseek-v4-pro[1m]\nANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-v4-flash\nCLAUDE_CODE_SUBAGENT_MODEL=deepseek-v4-flash\nCLAUDE_CODE_EFFORT_LEVEL=max"
+"sharedEnvironmentVariables": "ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic\nANTHROPIC_API_KEY=<your-deepseek-api-key>\nANTHROPIC_MODEL=deepseek-v4-pro[1m]\nANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-pro[1m]\nANTHROPIC_DEFAULT_SONNET_MODEL=deepseek-v4-pro[1m]\nANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-v4-flash\nCLAUDE_CODE_SUBAGENT_MODEL=deepseek-v4-flash\nCLAUDE_CODE_EFFORT_LEVEL=max"
 ```
 
 ### 方法 B：通过 UI 设置
@@ -73,73 +73,7 @@ Claudian UI 的输入框可能会**截断长的 API Key**（存储时丢失后�
 
 ```
 ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
-ANTHROPIC_API_KEY=sk-your-deepseek-api-key
-ANTHROPIC_MODEL=deepseek-v4-pro[1m]
-ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-pro[1m]
-ANTHROPIC_DEFAULT_SONNET_MODEL=deepseek-v4-pro[1m]
-ANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-v4-flash
-CLAUDE_CODE_SUBAGENT_MODEL=deepseek-v4-flash
-CLAUDE_CODE_EFFORT_LEVEL=max
-```
-
-3. 保存后，在第三方插件列表中将 Claudian **关闭再开启**（重载插件）
-
-### 环境变量详解
-
-| 变量 | 值 | 说明 |
-|------|-----|------|
-| `ANTHROPIC_BASE_URL` | `https://api.deepseek.com/anthropic` | DeepSeek 的 Anthropic 兼容端点 |
-| `ANTHROPIC_API_KEY` | `sk-xxx` | 你的 DeepSeek API Key |
-| `ANTHROPIC_MODEL` | `deepseek-v4-pro[1m]` | 主模型，`[1m]` 解锁百万上下文 |
-| `ANTHROPIC_DEFAULT_OPUS_MODEL` | `deepseek-v4-pro[1m]` | Opus 层级映射 |
-| `ANTHROPIC_DEFAULT_SONNET_MODEL` | `deepseek-v4-pro[1m]` | Sonnet 层级映射 |
-| `ANTHROPIC_DEFAULT_HAIKU_MODEL` | `deepseek-v4-flash` | Haiku 层级用 Flash（省费用） |
-| `CLAUDE_CODE_SUBAGENT_MODEL` | `deepseek-v4-flash` | 子代理模型（省费用） |
-| `CLAUDE_CODE_EFFORT_LEVEL` | `max` | 推理努力程度 |
-
-### 无 `[1m]` 后缀版本
-
-如果遇到兼容性问题，可以回退到 200K 上下文：
-
-```
-ANTHROPIC_MODEL=deepseek-v4-pro
-ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-pro
-ANTHROPIC_DEFAULT_SONNET_MODEL=deepseek-v4-pro
-```
-
----
-
-## 五、Claudian 其他设置
-
-| 选项 | 推荐值 | 说明 |
-|------|--------|------|
-| Model | `sonnet` | 会被 DeepSeek API 自动映射到 V4-Pro |
-| Thinking Budget | `off` | DeepSeek 不支持 Anthropic extended thinking |
-| Effort Level | `max` | 充分发挥 V4 推理能力 |
-| Permission Mode | `acceptEdits` | 安全模式，可调 |
-| CLI Path | `which claude` 的结果 | 如果自动检测失败，手动填入 |
-| Settings Provider | `claude` | 使用 Claude Code CLI 运行时 |
-
-> **注意**: UI 中的 **Model** 字段优先级高于环境变量 `ANTHROPIC_MODEL`。选 `sonnet` 即可触发 DeepSeek 自动映射，不要试图用环境变量覆盖它。
-
----
-
-## 六、验证
-
-1. 点击 Obsidian 左侧边栏的机器人图标（Claudian）
-2. 发送 `hi`
-3. 如果能正常回复，配置成功
-
-### 快速诊断
-
-如果卡住无响应：
-
-```bash
-# 检查是否有僵死 claude 进程
-ps aux | grep claude
-
-# 杀掉所有 claude 进程
-pkill -f "claude --model"
+ANTHROPIC_API_KEY=<your-deepseek-api-key>
 
 # 重启 Obsidian 重试
 ```
